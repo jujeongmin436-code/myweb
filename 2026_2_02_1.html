@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026년 컴퓨터활용능력 2급 필기 상시 02 — 교사 직강 기출풀이 & 핵심요약 연계</title>
+  <!-- Chosen Palette: Warm Paper & Academic Sage (Warm Neutral #FAF8F5 background, Crisp White #FFFFFF cards, Deep Slate #1E293B text, Sage Teal #2E6F65 primary accent, Warm Amber #B45309 secondary accent) -->
+  <!-- Application Structure Plan: Designed as a two-tier interactive study & lecture SPA. Top section provides an executive exam overview, live pass/fail score simulator (40-point subject cutoff & 60-point average rule), and interactive Chart.js analytics mapping all 40 questions to the 7 domains of the 139-item summary guide. Main workspace features dual modes ('실전 풀이 모드' for active self-testing and '교사 해설 모드' for complete lecture notes), domain/subject filters, keyword search, and rich question cards displaying structured data tables, exact answers, distractor analyses, and direct cross-references to summary items 001–139. -->
+  <!-- Visualization & Content Choices: 1) Domain Distribution Doughnut Chart (Chart.js Canvas) -> Goal: Inform & Cross-filter -> Interactive click filters the 40-question list by topic domain. 2) Subject & Trap-Type Stacked Bar Chart (Chart.js Canvas) -> Goal: Compare -> Compares Subject 1 vs Subject 2 question types (단순 개념형, 오답 선지 함정형, 수식/데이터 분석형). 3) Interactive Question Cards & Scoreboard (HTML/Tailwind + Vanilla JS) -> Goal: Engage & Teach -> Instant grading, distractor breakdown, and summary reference badges. NO SVG and NO Mermaid JS used anywhere. -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #FAF8F5;
+      color: #1E293B;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 320px;
+      }
+    }
+    .excel-grid th, .excel-grid td {
+      border: 1px solid #CBD5E1;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .excel-grid th {
+      background-color: #F1F5F9;
+      font-weight: 600;
+      color: #334155;
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-wide text-teal-700 uppercase">
+          <span class="px-2 py-0.5 rounded bg-teal-50 border border-teal-200">교사 직강 해설 아카이브</span>
+          <span>•</span>
+          <span>핵심요약집 001~139번 완벽 연계</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+          2026년 컴퓨터활용능력 2급 필기 [상시 02] 기출풀이 및 정밀 해설
+        </h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 bg-stone-100 p-1.5 rounded-xl border border-stone-200">
+        <button id="btnModeLecture" onclick="setMode('lecture')" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-teal-700 text-white shadow-sm">
+          📘 교사 해설 모드 (전체 정답·이유 보기)
+        </button>
+        <button id="btnModeQuiz" onclick="setMode('quiz')" class="px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-700 hover:bg-white">
+          ✍️ 실전 풀이 모드 (직접 풀고 채점)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <section aria-labelledby="section-overview" class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+      <div class="max-w-3xl">
+        <h2 id="section-overview" class="text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-2">
+          <span>🎯</span> 시험 총평 및 실시간 합격 판정 시뮬레이터
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+          이번 <strong>2026년 상시 02회 기출문제</strong>는 제1과목 컴퓨터 일반(1~20번)과 제2과목 스프레드시트 일반(21~40번)의 전 영역이 앞서 학습한 <strong>핵심 요약집 139개 항목</strong>과 정확히 맞물려 출제되었습니다. 아래에서 실시간 풀이 점수를 확인하고, 차트를 클릭해 단원별 출제 비중과 집중 공략 문항을 탐색해 보세요.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mt-6">
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs font-medium text-slate-500">풀이 진행률</div>
+          <div id="statProgress" class="text-2xl font-bold text-slate-900 mt-1">0 / 40문항</div>
+          <div class="text-xs text-slate-500 mt-1">문항당 5점 배점</div>
+        </div>
+        <div class="bg-teal-50/60 rounded-xl p-4 border border-teal-200/80">
+          <div class="text-xs font-medium text-teal-800">1과목 컴퓨터 일반</div>
+          <div id="statSub1" class="text-2xl font-bold text-teal-900 mt-1">0점</div>
+          <div id="statSub1Note" class="text-xs text-teal-700 mt-1">과락 기준: 40점(8문항)</div>
+        </div>
+        <div class="bg-amber-50/60 rounded-xl p-4 border border-amber-200/80">
+          <div class="text-xs font-medium text-amber-800">2과목 스프레드시트</div>
+          <div id="statSub2" class="text-2xl font-bold text-amber-900 mt-1">0점</div>
+          <div id="statSub2Note" class="text-xs text-amber-700 mt-1">과락 기준: 40점(8문항)</div>
+        </div>
+        <div class="bg-stone-50 rounded-xl p-4 border border-stone-200">
+          <div class="text-xs font-medium text-slate-500">전체 평균 점수</div>
+          <div id="statAvg" class="text-2xl font-bold text-slate-900 mt-1">0.0점</div>
+          <div class="text-xs text-slate-500 mt-1">합격 기준: 평균 60점 이상</div>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-slate-900 text-white rounded-xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-medium text-slate-300">현재 판정 결과</div>
+            <div id="statStatus" class="text-lg font-bold text-amber-300 mt-1">응시 대기 중</div>
+          </div>
+          <button onclick="resetQuiz()" class="mt-2 w-full text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 py-1.5 px-3 rounded-lg border border-slate-700 transition">
+            🔄 풀이 기록 초기화
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8 pt-8 border-t border-stone-200">
+        <div class="flex flex-col">
+          <h3 class="text-base font-bold text-slate-800 mb-1">📊 핵심요약집 7대 영역별 출제 문항 분포</h3>
+          <p class="text-xs text-slate-500 mb-4">차트의 영역을 클릭하면 해당 단원의 기출문제만 아래 목록에 필터링됩니다.</p>
+          <div class="chart-container bg-stone-50/50 rounded-xl p-3 border border-stone-200/70">
+            <canvas id="domainChart"></canvas>
+          </div>
+        </div>
+
+        <div class="flex flex-col">
+          <h3 class="text-base font-bold text-slate-800 mb-1">📈 과목별 문항 유형 및 함정 출제 구조</h3>
+          <p class="text-xs text-slate-500 mb-4">1과목은 개념·용어 대조형, 2과목은 예외 조건·수식·표 분석형 비중이 높습니다.</p>
+          <div class="chart-container bg-stone-50/50 rounded-xl p-3 border border-stone-200/70">
+            <canvas id="typeChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="section-questions" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 id="section-questions" class="text-lg sm:text-xl font-bold text-slate-900">
+              📚 문항별 정답 및 교사 정밀 해설 (1~40번)
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              각 문항의 <strong>정답 근거</strong>뿐만 아니라 <strong>나머지 3개 오답 선지가 왜 틀렸는지</strong>, 그리고 요약집 몇 번 항목과 연결되는지 확인하세요.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              type="text"
+              id="searchInput"
+              oninput="applyFilters()"
+              placeholder="키워드 검색 (예: 거품형, RANK, 스니핑, 매크로)"
+              class="w-full sm:w-64 px-3.5 py-2 text-sm rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mt-5 pt-4 border-t border-stone-100">
+          <span class="text-xs font-semibold text-slate-500 mr-1">과목 필터:</span>
+          <button onclick="setSubjectFilter('all')" id="subBtn-all" class="sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white">전체 (40)</button>
+          <button onclick="setSubjectFilter('1')" id="subBtn-1" class="sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">1과목 컴퓨터 일반 (1~20)</button>
+          <button onclick="setSubjectFilter('2')" id="subBtn-2" class="sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200">2과목 스프레드시트 (21~40)</button>
+          <button onclick="setSubjectFilter('wrong')" id="subBtn-wrong" class="sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">❌ 오답 문항만 보기</button>
+        </div>
+
+        <div id="domainPills" class="flex flex-wrap items-center gap-1.5 mt-3"></div>
+      </div>
+
+      <div id="questionList" class="space-y-5"></div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500 space-y-1">
+      <p class="font-semibold text-slate-700">컴퓨터활용능력 2급 필기 전담 교사 해설 시스템</p>
+      <p>본 해설은 2026년 상시 02 기출문제를 기준으로 핵심요약집(001~139번)과 완벽히 대조하여 작성되었습니다.</p>
+    </div>
+  </footer>
+
+  <script>
+    const examData = [
+      {
+        num: 1,
+        subject: "1",
+        domain: "멀티미디어·그래픽",
+        qType: "개념 구분형",
+        summaryRef: "요약집 066 (가상현실 VR)",
+        question: "다음 중 AR/VR을 위한 핵심 기술이 아닌 것은?",
+        choices: [
+          "인터렉션(Interaction)",
+          "스트리밍(Streaming)",
+          "렌더링(Rendering)",
+          "트래킹(Tracking)"
+        ],
+        answer: 1,
+        explanation: "증강현실(AR)과 가상현실(VR)을 구현하기 위한 3대 핵심 기술은 사용자의 위치와 시선·움직임을 감지하는 <strong>트래킹(Tracking)</strong>, 3차원 가상 그래픽을 사실감 있게 그려내는 <strong>렌더링(Rendering)</strong>, 사용자와 가상 객체가 상호작용하도록 돕는 <strong>인터렉션(Interaction)</strong>입니다.",
+        wrongNotes: [
+          "② 스트리밍(Streaming)은 인터넷에서 음성이나 영상 데이터를 다운로드가 끝나기 전에 실시간으로 재생하는 멀티미디어 전송 기술입니다."
+        ],
+        teacherTip: "요약집 063번의 '렌더링(명암과 색상을 입혀 사실감을 더하는 작업)'과 066번 '가상현실(3차원 기법 체험 기술)'을 연결해 기억하세요!"
+      },
+      {
+        num: 2,
+        subject: "1",
+        domain: "네트워크·보안",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 052 (네트워크 관련 장비)",
+        question: "다음 중 정보통신에서 네트워크 관련 장비에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "라우터 : 네트워크 구성을 위해 꼭 필요한 장비로, 정보 전송을 위한 최적의 경로를 찾아 통신망에 연결하는 장치",
+          "허브 : 네트워크를 구성할 때 여러 대의 컴퓨터를 연결하고, 각 회선을 통합 관리하는 장치",
+          "브리지 : 정보통신을 위한 디지털 방식의 통신 선로에서 전송 신호를 증폭하거나 재생하고 전달하는 중계 장치",
+          "게이트웨이 : 한 네트워크에서 다른 네트워크로 들어가는 입구 역할을 하는 장치로 근거리 통신망(LAN)과 같은 하나의 네트워크를 다른 네트워크와 연결할 때 사용되는 장치"
+        ],
+        answer: 2,
+        explanation: "전송 신호를 재생시키거나 출력 전압을 높여(증폭하여) 전달하는 중계 장치는 브리지가 아니라 <strong>리피터(Repeater)</strong>에 대한 설명입니다.",
+        wrongNotes: [
+          "③ 브리지(Bridge)는 같은 프로토콜을 사용하는 두 개의 근거리 통신망(LAN)을 서로 연결해 주는 장치입니다."
+        ],
+        teacherTip: "요약집 052번 5대 장비(리피터=신호 재생·증폭, 브리지=동일 프로토콜 LAN 연결, 라우터=최적 경로, 게이트웨이=이기종 네트워크 출입구, 허브=회선 통합 관리)는 매회 출제됩니다."
+      },
+      {
+        num: 3,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "개념 구분형",
+        summaryRef: "요약집 042 (사용권에 따른 SW 분류)",
+        question: "개발자의 장소에서 사용자가 개발자 앞에서 행하는 테스트 기법으로, 통제된 환경에서 오류와 사용상의 문제점을 사용자와 개발자가 함께 확인하는 것은?",
+        choices: [
+          "알파 테스트",
+          "베타 테스트",
+          "데모 테스트",
+          "번들 테스트"
+        ],
+        answer: 0,
+        explanation: "소프트웨어 출시 전 검증 단계에서 개발사 내부의 통제된 환경에서 개발자가 지켜보는 가운데 수행하는 시험은 <strong>알파(Alpha) 테스트</strong>입니다.",
+        wrongNotes: [
+          "② 베타 테스트(베타 버전)는 정식 발표 전 일반 사용자에게 무료로 배포하여 실제 사용 환경에서 오류를 점검하는 테스트입니다.",
+          "③ 데모 버전은 홍보를 위해 기능·기간을 제한해 배포하는 버전이며, ④ 번들은 하드웨어·소프트웨어 구매 시 무료로 끼워 주는 형태입니다."
+        ],
+        teacherTip: "알파(내부·통제 환경) → 베타(외부·일반 대중 공개 테스트) 순서를 정확히 구분하세요."
+      },
+      {
+        num: 4,
+        subject: "1",
+        domain: "Windows·운영체제",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 017, 018 (프린터 및 문서 인쇄)",
+        question: "다음 중 한글 Windows 10의 인쇄 기능에 대한 설명으로 옳은 것은?",
+        choices: [
+          "기본 프린터를 2대 이상 지정할 수 있다.",
+          "프린터 속성 창에서 공급 용지의 종류, 공유, 포트 등을 설정할 수 있다.",
+          "인쇄 대기 중인 작업은 취소시킬 수 없다.",
+          "인쇄 중인 작업은 취소할 수는 없으나 잠시 중단시킬 수 있다."
+        ],
+        answer: 1,
+        explanation: "프린터 속성 창([장치 설정], [공유], [포트] 탭 등)에서는 급지함별 공급 용지 종류, 네트워크 공유 설정, 연결 포트 등을 지정할 수 있습니다.",
+        wrongNotes: [
+          "① 기본 프린터는 컴퓨터에 <strong>단 1대만</strong> 지정할 수 있습니다.",
+          "③, ④ 인쇄 대기 중이거나 인쇄가 시작된 작업도 강제 종료(취소)·삭제·일시 중지·다시 인쇄·대기 순서 변경이 모두 가능합니다. (단, 인쇄 중인 문서의 내용, 용지 방향, 인쇄 매수 등은 변경 불가)"
+        ],
+        teacherTip: "요약집 018번의 핵심! 인쇄 대기 문서에서 '변경할 수 없는 것(내용, 용지 방향, 용지 공급, 매수)'과 '할 수 있는 것(취소, 중지, 순서 조정)'을 꼭 구별하세요."
+      },
+      {
+        num: 5,
+        subject: "1",
+        domain: "네트워크·보안",
+        qType: "개념 구분형",
+        summaryRef: "요약집 053~057 (인터넷·IP·URL·WWW)",
+        question: "다음 중 인터넷에 대한 설명으로 적절하지 않은 것은?",
+        choices: [
+          "URL은 인터넷 상에 있는 각종 자원의 위치를 나타내는 표준 주소 체계이다.",
+          "인터넷은 TCP/IP 프로토콜을 통해 연결된 상업용 네트워크로 중앙통제기구인 InterNIC에 의해 운영된다.",
+          "IP 주소는 인터넷에 연결된 모든 컴퓨터 자원을 구분하기 위한 고유의 주소이다.",
+          "WWW는 웹 브라우저를 통해 인터넷을 효과적으로 사용할 수 있게 하는 서비스이다."
+        ],
+        answer: 1,
+        explanation: "인터넷은 전 세계의 수많은 네트워크가 TCP/IP 프로토콜을 기반으로 자율적으로 연결된 개방형 네트워크이며, <strong>특정 중앙통제기구가 존재하지 않습니다.</strong>",
+        wrongNotes: [
+          "② InterNIC는 과거 도메인 이름과 IP 주소 할당을 관리하던 기관일 뿐 인터넷 전체를 중앙 통제·운영하는 기구가 아닙니다."
+        ],
+        teacherTip: "'인터넷은 중앙통제기구가 없다'는 명제는 컴활 1·2급 공통 단골 정답 문장입니다."
+      },
+      {
+        num: 6,
+        subject: "1",
+        domain: "Windows·운영체제",
+        qType: "개념 구분형",
+        summaryRef: "요약집 003 (작업 표시줄)",
+        question: "한글 Windows 10의 작업 표시줄에서 할 수 있는 작업으로 옳지 않은 것은?",
+        choices: [
+          "같은 종류의 작업 표시줄 단추를 그룹으로 표시하도록 설정할 수 있다.",
+          "아이콘 보기 형식과 정렬을 지정할 수 있다.",
+          "작업 표시줄의 이동 및 크기 조절을 못하도록 작업 표시줄 잠금을 설정할 수 있다.",
+          "작업 표시줄이 항상 나타나지 않도록 숨기기를 설정할 수 있다."
+        ],
+        answer: 1,
+        explanation: "큰 아이콘·작은 아이콘·자세히 등의 <strong>아이콘 보기 형식과 이름·크기별 정렬</strong>을 지정하는 기능은 바탕 화면이나 파일 탐색기에서 제공하는 기능이며, 작업 표시줄에는 존재하지 않습니다.",
+        wrongNotes: [
+          "① 작업 표시줄 설정에서 '작업 표시줄 단추 하나로 표시(항상, 레이블 숨기기 등)'를 통해 그룹화할 수 있습니다.",
+          "③, ④ 작업 표시줄 바로 가기 메뉴 및 설정에서 '모든 작업 표시줄 잠금'과 '데스크톱 모드에서 작업 표시줄 자동 숨기기'를 설정할 수 있습니다."
+        ],
+        teacherTip: "요약집 003번 작업 표시줄 메뉴(계단식 창 배열, 창 가로 정렬 보기, 모든 작업 표시줄 잠금, 도구 모음)를 떠올리면 쉽게 걸러낼 수 있습니다."
+      },
+      {
+        num: 7,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 042 (사용권에 따른 SW 분류)",
+        question: "다음 중 버전에 따른 소프트웨어에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "트라이얼 버전(Trial Version)은 특정한 하드웨어나 소프트웨어를 구매하였을 때 무료로 주는 프로그램이다.",
+          "베타 버전(Beta Version)은 소프트웨어의 정식 발표 전 테스트를 위하여 사용자들에게 무료로 배포하는 시험용 프로그램이다.",
+          "데모 버전(Demo Version)은 정식 프로그램을 홍보하기 위해 사용기간이나 기능을 제한하여 배포하는 프로그램이다.",
+          "패치 버전(Patch Version)은 이미 제작하여 배포된 프로그램의 오류 수정이나 성능 향상을 위해 프로그램의 일부 파일을 변경해 주는 프로그램이다."
+        ],
+        answer: 0,
+        explanation: "특정한 하드웨어나 소프트웨어를 구매했을 때 무료로 끼워 주는 소프트웨어는 트라이얼 버전이 아니라 <strong>번들(Bundle)</strong> 프로그램입니다.",
+        wrongNotes: [
+          "① 트라이얼 버전(Trial Version)은 정식 프로그램 구입을 유도하기 위해 일부 기능만 사용하거나 일정 기간만 체험할 수 있도록 배포하는 프로그램입니다."
+        ],
+        teacherTip: "요약집 042번의 8가지 소프트웨어 분류(상용·셰어·트라이얼·데모·프리·공개·베타·패치) 정의를 정확히 매칭하세요."
+      },
+      {
+        num: 8,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "개념 구분형",
+        summaryRef: "요약집 036 (HDMI)",
+        question: "다음 중 영상신호와 음향신호를 압축하지 않고 통합하여 전송하는 고선명 멀티미디어 인터페이스로 비디오, 컴포지트 등의 아날로그 케이블보다 고품질의 음향 및 영상을 감상할 수 있는 것은?",
+        choices: [
+          "HDMI",
+          "DVI",
+          "USB",
+          "IEEE-1394"
+        ],
+        answer: 0,
+        explanation: "<strong>HDMI(High-Definition Multimedia Interface)</strong>는 비압축 디지털 영상 신호와 음향 신호를 하나의 케이블로 통합 전송하는 고선명 멀티미디어 인터페이스입니다.",
+        wrongNotes: [
+          "② DVI는 주로 디지털 영상 신호만 전송하는 인터페이스입니다.",
+          "③ USB(직렬 포트, 최대 127개 연결)와 ④ IEEE-1394는 범용 주변장치 연결용 직렬 인터페이스입니다."
+        ],
+        teacherTip: "요약집 036번 문장 그대로 출제된 문제입니다. '영상+음향 비압축 통합 전송' = HDMI!"
+      },
+      {
+        num: 9,
+        subject: "1",
+        domain: "Windows·운영체제",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 003 (작업 표시줄 - 점프 목록)",
+        question: "다음 중 한글 Windows 10의 작업 표시줄의 점프 목록 사용에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "앱의 점프 목록을 보려면 작업 표시줄의 앱 아이콘을 마우스 오른쪽 단추로 클릭한다.",
+          "점프 목록에서 항목을 열려면 앱의 점프 목록에서 해당 항목을 클릭한다.",
+          "점프 목록에 항목을 고정하려면 앱의 점프 목록에서 항목을 가리킨 다음 압정 아이콘을 클릭한다.",
+          "점프 목록에서 항목을 제거하려면 앱의 점프 목록에서 항목을 가리킨 다음 [Delete]를 누른다."
+        ],
+        answer: 3,
+        explanation: "점프 목록(최근 사용한 파일·자주 가는 항목 목록)에서 특정 항목을 제거할 때는 항목을 가리킨 후 <code>[Delete]</code> 키를 누르는 것이 아니라, 해당 항목에서 <strong>마우스 오른쪽 단추(바로 가기 메뉴)를 누른 뒤 <code>[이 목록에서 제거]</code>를 선택</strong>해야 합니다.",
+        wrongNotes: [
+          "④ 점프 목록 항목 위에서 [Delete] 키를 눌러도 아무 동작이 일어나지 않습니다."
+        ],
+        teacherTip: "요약집 003번 첫 번째 불릿('점프 목록에서 항목을 제거하려면 항목의 바로 가기 메뉴에서 [이 목록에서 제거]를 선택한다')에서 그대로 출제되었습니다!"
+      },
+      {
+        num: 10,
+        subject: "1",
+        domain: "네트워크·보안",
+        qType: "개념 구분형",
+        summaryRef: "요약집 073, 074 (스니핑·스푸핑·보안 위협)",
+        question: "다음 중 정보 보안을 위협하는 형태에 대한 설명으로 옳은 것은?",
+        choices: [
+          "스니핑(Sniffing): 검증된 사람이 네트워크를 통해 데이터를 보낸 것처럼 데이터를 변조하여 접속을 시도한다.",
+          "피싱(Phishing): 적절한 사용자 동의 없이 사용자 정보를 수집하는 프로그램을 설치하여 사생활을 침해한다.",
+          "스푸핑(Spoofing) : 실제로는 악성 코드로 행동하지 않으면서 겉으로는 악성 코드인 것처럼 가장한다.",
+          "키로거(Key Logger): 키보드 상의 키 입력 캐치 프로그램을 이용하여 개인 정보를 빼낸다."
+        ],
+        answer: 3,
+        explanation: "<strong>키로거(Key Logger)</strong>는 사용자가 키보드로 입력하는 모든 키 움직임(아이디, 비밀번호, 계좌번호 등)을 가로채 기록·전송하는 해킹 도구입니다.",
+        wrongNotes: [
+          "① 검증된 사람처럼 데이터를 변조해 접속을 시도하는 행위는 스니핑이 아니라 <strong>스푸핑(Spoofing)</strong>입니다. (스니핑은 네트워크 패킷을 엿보는 도청 행위)",
+          "② 동의 없이 사용자 정보를 수집하는 프로그램은 피싱이 아니라 <strong>스파이웨어(Spyware)</strong>입니다. (피싱은 가짜 금융기관 메일·사이트로 정보를 낚는 수법)",
+          "③ 악성 코드인 것처럼 속이는 가짜 경고 메시지·유언비어는 스푸핑이 아니라 <strong>혹스(Hoax)</strong>입니다."
+        ],
+        teacherTip: "요약집 073(스니핑=패킷 엿보기)과 074(스푸핑=신분 위장·변조 접속)를 서로 바꿔 놓은 ①번 함정에 속지 마세요!"
+      },
+      {
+        num: 11,
+        subject: "1",
+        domain: "Windows·운영체제",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 001, 021 (바로 가기 키)",
+        question: "다음 중 한글 Windows 10에서 작업 표시줄의 [검색 상자]에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "검색 항목은 모두, 앱, 문서, 웹, 동영상, 설정, 전자 메일, 폴더 등이다.",
+          "작업 표시줄의 바로 가기 메뉴에서 [검색]을 선택하여 검색 상자를 표시하거나 숨길 수 있다.",
+          "검색된 앱을 선택하여 바로 실행할 수 있다.",
+          "[WinKey]+[F]를 누르면 검색 상자로 포커스가 옮겨진다."
+        ],
+        answer: 3,
+        explanation: "Windows 10에서 작업 표시줄의 검색 상자(검색 창)로 포커스를 옮기는 바로 가기 키는 <code>[WinKey] + [S]</code> 또는 <code>[WinKey] + [Q]</code>입니다.",
+        wrongNotes: [
+          "④ <code>[WinKey] + [F]</code>는 검색이 아니라 Microsoft <strong>'피드백 허브(Feedback Hub)'</strong> 앱을 실행하는 단축키입니다."
+        ],
+        teacherTip: "Search의 약자인 Win+S가 검색 단축키라는 점만 기억하면 쉽게 맞힐 수 있습니다."
+      },
+      {
+        num: 12,
+        subject: "1",
+        domain: "멀티미디어·그래픽",
+        qType: "개념 구분형",
+        summaryRef: "요약집 066 (가상현실 VR)",
+        question: "다음 중 컴퓨터를 이용한 가상 현실(Virtual Reality)에 관한 설명으로 옳은 것은?",
+        choices: [
+          "고화질 영상을 제작하여 텔레비전에 나타내는 기술이다.",
+          "고도의 컴퓨터 그래픽 기술과 3차원 기법을 통하여 현실의 세계처럼 구현하는 기술이다.",
+          "여러 영상을 통합하여 2차원 그래픽으로 표현하는 기술이다.",
+          "복잡한 데이터를 단순화시켜 컴퓨터 화면에 나타내는 기술이다."
+        ],
+        answer: 1,
+        explanation: "<strong>가상현실(VR)</strong>은 컴퓨터 그래픽 기술과 3차원(3D) 공간 기법을 통해 만들어낸 가상의 세계에서 사용자가 실제 현실처럼 여러 경험을 체험할 수 있도록 하는 기술입니다.",
+        wrongNotes: [
+          "①, ③, ④는 3차원 가상 환경 구현이라는 VR의 본질과 거리가 먼 설명입니다."
+        ],
+        teacherTip: "요약집 066번 정의 문장이 토씨 하나 거의 안 바뀌고 그대로 출제되었습니다."
+      },
+      {
+        num: 13,
+        subject: "1",
+        domain: "멀티미디어·그래픽",
+        qType: "개념 구분형",
+        summaryRef: "요약집 063, 064 (벡터 vs 비트맵)",
+        question: "다음 중 그래픽 데이터의 표현에서 벡터(Vector) 방식에 관한 설명으로 옳은 것은?",
+        choices: [
+          "점과 점을 연결하는 직선 또는 곡선을 이용하여 이미지를 표현한다.",
+          "이미지를 확대하면 테두리에 계단 현상과 같은 앨리어싱이 발생한다.",
+          "래스터 방식이라고도 하며 화면 표시 속도가 빠르다.",
+          "많은 픽셀로 정교하고 다양한 색상을 표시할 수 있다."
+        ],
+        answer: 0,
+        explanation: "<strong>벡터(Vector) 방식</strong>은 점(좌표)과 점을 연결하는 직선이나 곡선의 수학적 연산식으로 이미지를 표현하므로, 이미지를 확대·축소해도 테두리가 매끄럽게 유지됩니다. (대표 파일 형식: WMF, AI, CDR 등)",
+        wrongNotes: [
+          "② 확대 시 계단 현상(앨리어싱) 발생, ③ 래스터(Raster) 방식이며 표시 속도 빠름, ④ 픽셀(화소) 기반 정교한 색상 표현은 모두 <strong>비트맵(Bitmap) 방식</strong>의 특징입니다."
+        ],
+        teacherTip: "요약집 063(안티앨리어싱=비트맵 계단 현상 보정)과 064(BMP=비트맵, WMF=벡터)를 함께 묶어 정리하세요."
+      },
+      {
+        num: 14,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 029, 031 (주기억장치 vs 보조기억장치)",
+        question: "다음 중 주기억장치에 대한 설명으로 가장 옳지 않은 것은?",
+        choices: [
+          "주기억장치는 비휘발성 메모리로 대용량의 데이터와 프로그램을 영구적으로 보관하는데 사용된다.",
+          "ROM에는 주로 기본 입/출력 시스템(BIOS), 글자 폰트, 자가 진단 프로그램(POST) 등이 저장되어 있다.",
+          "주기억장치는 CPU가 직접 접근하여 데이터를 처리할 수 있는 기억장치로 현재 수행되는 프로그램과 데이터를 저장하고 있다.",
+          "RAM(Random Access Memory)은 DRAM과 SRAM으로 구분된다."
+        ],
+        answer: 0,
+        explanation: "대용량의 데이터와 프로그램을 전원이 꺼져도 영구적으로 보관하는 비휘발성 장치는 주기억장치가 아니라 <strong>보조기억장치(SSD, HDD 등)</strong>입니다.",
+        wrongNotes: [
+          "① 주기억장치의 주축인 RAM은 전원이 끊기면 내용이 지워지는 <strong>휘발성 메모리</strong>이며, 현재 실행 중인 프로그램과 데이터를 일시적으로 저장합니다."
+        ],
+        teacherTip: "요약집 031번 기억장치 속도 계층(레지스터→캐시[SRAM]→램[RAM]→롬[ROM]→SSD→HDD)의 역할을 구분하면 바로 풀립니다."
+      },
+      {
+        num: 15,
+        subject: "1",
+        domain: "네트워크·보안",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 048, 057 (HTTP vs HTML)",
+        question: "WWW(World Wide Web)에 대한 설명으로 잘못된 것은?",
+        choices: [
+          "멀티미디어 형식의 정보를 제공한다.",
+          "HTTP 프로토콜을 사용하는 하이퍼텍스트 기반으로 되어 있다.",
+          "웹 페이지는 서버에서 정보를 제공하고 클라이언트에서 웹 브라우저를 통해 정보를 검색하고 제공받는다.",
+          "HTML은 웹 페이지와 웹 브라우저 사이에서 하이퍼텍스트 문서를 전송하기 위해 사용하는 프로토콜이다."
+        ],
+        answer: 3,
+        explanation: "웹 서버와 웹 브라우저 사이에서 하이퍼텍스트 문서를 전송하기 위해 사용하는 통신 규약(프로토콜)은 HTML이 아니라 <strong>HTTP(HyperText Transfer Protocol)</strong>입니다.",
+        wrongNotes: [
+          "④ <strong>HTML</strong>은 하이퍼텍스트 웹 문서를 작성(제작)하는 마크업 언어입니다."
+        ],
+        teacherTip: "요약집 057번('HTTP: 웹 서버와 웹 브라우저 사이에서 하이퍼텍스트 문서를 전송하기 위해 사용하는 프로토콜')에서 HTTP를 HTML로 살짝 바꾼 전형적인 오답 선지입니다."
+      },
+      {
+        num: 16,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "개념 구분형",
+        summaryRef: "요약집 048 (웹 프로그래밍 언어)",
+        question: "다음 중 인터넷 홈페이지 제작 언어로 옳지 않은 것은?",
+        choices: [
+          "DHTML",
+          "ASP",
+          "JAVA",
+          "AIDA"
+        ],
+        answer: 3,
+        explanation: "홈페이지 및 웹 애플리케이션 제작에는 클라이언트 측 언어인 HTML5, DHTML, JavaScript와 서버 측 스크립트·언어인 ASP, JSP, PHP, JAVA 등이 사용됩니다.",
+        wrongNotes: [
+          "④ AIDA는 인터넷 홈페이지 제작 언어가 아닙니다. (참고로 Ada는 미 국방부에서 개발한 범용 프로그래밍 언어이며, AIDA는 마케팅 소비자 행동 모델 용어입니다.)"
+        ],
+        teacherTip: "요약집 048번(ASP, JSP, PHP, JAVA, HTML5, DHTML) 목록을 눈으로 익혀 두세요."
+      },
+      {
+        num: 17,
+        subject: "1",
+        domain: "네트워크·보안",
+        qType: "개념 구분형",
+        summaryRef: "요약집 069 (컴퓨터 범죄의 예방)",
+        question: "다음 중 컴퓨터 범죄 예방과 대책에 관한 설명으로 옳지 않은 것은?",
+        choices: [
+          "해킹 여부를 정기적으로 검사한다.",
+          "의심이 가는 이메일은 열어서 내용을 확인하고 삭제한다.",
+          "백신 프로그램을 설치하고 자동 업데이트 기능을 설정한다.",
+          "회원 가입한 사이트의 패스워드를 주기적으로 변경한다."
+        ],
+        answer: 1,
+        explanation: "출처가 불분명하거나 의심이 가는 이메일은 첨부파일이나 본문 스크립트를 통해 악성코드에 감염될 수 있으므로 <strong>절대 열어보지 않고 즉시 삭제</strong>해야 합니다.",
+        wrongNotes: [
+          "② '열어서 내용을 확인하고' 부분이 명백히 잘못되었습니다."
+        ],
+        teacherTip: "요약집 069번 세 번째 불릿('의심이 가는 메일은 열어보지 않는다') 그대로입니다."
+      },
+      {
+        num: 18,
+        subject: "1",
+        domain: "Windows·운영체제",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 017 (프린터 설치)",
+        question: "다음 중 한글 Windows 10에서 프린터 설치에 관한 설명으로 옳지 않은 것은?",
+        choices: [
+          "[설정]→[장치]→[프린터 및 스캐너]에서 '프린터 또는 스캐너 추가'를 클릭하여 프린터를 추가한다.",
+          "설치할 프린터 유형은 로컬 프린터와 Bluetooth, 무선 또는 네트워크 검색 가능 프린터 등에서 하나를 선택할 수 있다.",
+          "네트워크 프린터를 선택한 경우에는 연결할 프린터의 포트를 지정한다.",
+          "컴퓨터에 설치된 여러 대의 프린터 중에 현재 설치 중인 프린터를 기본 프린터로 설정할 것인지 선택한다."
+        ],
+        answer: 2,
+        explanation: "LPT1, COM1, USB 등 물리적·논리적 <strong>포트를 직접 지정하는 단계는 로컬 프린터(수동 설정)</strong>를 추가할 때 나타납니다.",
+        wrongNotes: [
+          "③ 네트워크 프린터는 네트워크에서 공유된 프린터를 검색하거나 공유 프린터 경로(\\\\컴퓨터이름\\공유프린터이름)를 입력해 연결하므로 별도 로컬 포트를 지정하지 않습니다."
+        ],
+        teacherTip: "로컬 프린터(직접 연결 → 포트 지정)와 네트워크 프린터(다른 PC 연결 → 공유 경로 선택)의 차이를 기억하세요."
+      },
+      {
+        num: 19,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "개념 구분형",
+        summaryRef: "요약집 027 (문자 표현 코드)",
+        question: "다음 중 컴퓨터에서 문자 데이터를 표현하는 방법으로 옳지 않은 것은?",
+        choices: [
+          "EBCDIC",
+          "Unicode",
+          "ASCII",
+          "Hamming Code"
+        ],
+        answer: 3,
+        explanation: "컴퓨터의 대표적인 문자 표현 코드는 BCD(6비트), ASCII(7비트), EBCDIC(8비트), 유니코드(16비트)입니다.",
+        wrongNotes: [
+          "④ <strong>해밍 코드(Hamming Code)</strong>는 데이터 전송 과정에서 발생한 <strong>오류를 검출할 뿐만 아니라 스스로 교정(수정)까지 할 수 있는 오류 제어 코드</strong>입니다."
+        ],
+        teacherTip: "요약집 027번 문자 표현 코드 4종(BCD, ASCII, EBCDIC, Unicode) 외에 해밍 코드·패리티 비트는 '오류 검출/교정용'입니다."
+      },
+      {
+        num: 20,
+        subject: "1",
+        domain: "HW·SW·자료표현",
+        qType: "개념 구분형",
+        summaryRef: "요약집 027 (ASCII 코드)",
+        question: "다음 중 컴퓨터에서 사용하는 ASCII 코드에 관한 설명으로 옳은 것은?",
+        choices: [
+          "패리티 비트를 이용하여 오류 검출과 오류 교정이 가능하다.",
+          "표준 ASCII 코드는 3개의 존 비트와 4개의 디지트 비트로 구성되며, 주로 대형 컴퓨터의 범용 코드로 사용된다.",
+          "표준 ASCII 코드는 7비트를 사용하여 영문 대소문자, 숫자, 문장 부호, 특수 제어 문자 등을 표현한다.",
+          "확장 ASCII 코드는 8비트를 사용하며 멀티미디어 데이터 표현에 적합하도록 확장된 코드표이다."
+        ],
+        answer: 2,
+        explanation: "<strong>표준 ASCII 코드</strong>는 미국 표준 정보 교환 코드로, <strong>7비트(2⁷ = 128가지)</strong>를 사용하여 영문 대·소문자, 숫자, 문장 부호, 통신 제어 문자 등을 표현합니다.",
+        wrongNotes: [
+          "① 패리티 비트는 오류 <strong>검출만 가능하고 교정은 불가능</strong>합니다. (오류 교정은 해밍 코드)",
+          "② 대형 컴퓨터의 범용 코드는 8비트(4존+4디지트)로 구성된 <strong>EBCDIC 코드</strong>입니다.",
+          "④ 확장 ASCII는 8비트(256가지)를 사용하지만 그래픽 문자·특수 기호를 추가한 것이지 멀티미디어 데이터 표현용 코드가 아닙니다."
+        ],
+        teacherTip: "BCD(6비트/64자), ASCII(7비트/128자), EBCDIC(8비트/256자), Unicode(16비트/65,536자) 수치 조합은 필수 암기입니다."
+      },
+      {
+        num: 21,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 134 (데이터 통합)",
+        question: "다음 중 데이터 통합에 관한 설명으로 옳지 않은 것은?",
+        choices: [
+          "데이터 통합은 위치를 기준으로 통합할 수도 있고, 영역의 이름을 정의하여 통합할 수도 있다.",
+          "'원본 데이터에 연결' 기능은 통합할 데이터가 있는 워크시트와 통합 결과가 작성될 워크시트가 같은 통합 문서에 있는 경우에만 적용할 수 있다.",
+          "다른 원본 영역의 레이블과 일치하지 않는 레이블이 있는 경우에 통합하면 별도의 행이나 열이 만들어진다.",
+          "여러 시트에 있는 데이터나 다른 통합 문서에 입력되어 있는 데이터를 통합할 수 있다."
+        ],
+        answer: 1,
+        explanation: "데이터 통합 대화상자의 <code>[원본 데이터에 연결]</code> 옵션은 통합할 원본 데이터가 있는 워크시트와 통합 결과가 작성될 워크시트가 <strong>서로 다른 워크시트(또는 다른 통합 문서)에 있을 때만 적용</strong>할 수 있습니다.",
+        wrongNotes: [
+          "② 같은 워크시트 내에 원본과 결과를 함께 두면 '원본 데이터에 연결' 기능을 사용할 수 없습니다. 또한 다른 통합 문서에 있는 원본 데이터에도 연결할 수 있습니다."
+        ],
+        teacherTip: "요약집 134번 두 번째 불릿('통합할 데이터가 있는 워크시트와 결과가 작성될 워크시트가 서로 다를 경우에만 적용된다')의 핵심 예외 규칙입니다!"
+      },
+      {
+        num: 22,
+        subject: "2",
+        domain: "차트·페이지·인쇄",
+        qType: "표·데이터 분석형",
+        summaryRef: "요약집 109 (거품형 차트)",
+        question: "다음과 같이 수량과 실적에 따른 점유율을 확인하는데 가장 알맞은 차트는 무엇인가?",
+        tableHTML: `
+          <table class="excel-grid w-full max-w-md my-3 bg-white">
+            <thead>
+              <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-center font-semibold bg-slate-50">1</td><td>순번</td><td>수량</td><td>실적</td><td>점유율</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">2</td><td class="text-center">1</td><td class="text-right">35</td><td class="text-right">3,500,000</td><td class="text-right">17%</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">3</td><td class="text-center">2</td><td class="text-right">40</td><td class="text-right">4,000,000</td><td class="text-right">19%</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">4</td><td class="text-center">3</td><td class="text-right">42</td><td class="text-right">4,200,000</td><td class="text-right">20%</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">5</td><td class="text-center">4</td><td class="text-right">58</td><td class="text-right">5,800,000</td><td class="text-right">28%</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">6</td><td class="text-center">5</td><td class="text-right">33</td><td class="text-right">3,300,000</td><td class="text-right">16%</td></tr>
+            </tbody>
+          </table>
+        `,
+        choices: [
+          "도넛형",
+          "분산형",
+          "거품형",
+          "영역형"
+        ],
+        answer: 2,
+        explanation: "표에서 비교하려는 데이터 계열값이 <strong>수량(X축), 실적(Y축), 점유율(거품의 크기)의 3가지</strong>로 구성되어 있습니다. 이처럼 데이터 계열값이 세 개인 경우에 사용하는 분산형 차트의 한 종류가 바로 <strong>거품형 차트</strong>입니다.",
+        wrongNotes: [
+          "① 도넛형은 전체 대비 부분 비율 비교용이며, ② 분산형은 주로 2개 수치 계열의 상관관계를 점으로 표현합니다."
+        ],
+        teacherTip: "요약집 109번('거품형 차트: 분산형 차트의 한 종류로 데이터 계열값이 세 개인 경우에 사용한다')과 112번('주식형 차트: 5개 계열')은 숫자 조건으로 바로 맞히는 문제입니다!"
+      },
+      {
+        num: 23,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "표·데이터 분석형",
+        summaryRef: "요약집 129 (피벗 테이블)",
+        question: "다음 중 아래와 같은 피벗 테이블을 작성하기 위한 작업으로 옳지 않은 것은?",
+        tableHTML: `
+          <table class="excel-grid w-full max-w-2xl my-3 bg-white text-xs">
+            <thead>
+              <tr><th></th><th>L</th><th>M</th><th>N</th><th>O</th><th>P</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-center font-semibold bg-slate-50">3</td><td class="font-semibold">직업</td><td>(모두) ▼</td><td></td><td></td><td></td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">4</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">5</td><td class="font-semibold">행 레이블</td><td class="font-semibold">열 레이블</td><td class="text-center font-semibold">생명</td><td class="text-center font-semibold">연금</td><td class="text-center font-semibold">종신</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">7</td><td class="font-semibold">1월</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">8</td><td>합계 : 월납입액</td><td></td><td></td><td class="text-right">32,000</td><td class="text-right">115,000</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">9</td><td>합계 : 만기보장금액</td><td></td><td></td><td class="text-right">1,153,600</td><td class="text-right">3,671,950</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">16</td><td class="font-semibold">전체 합계 : 월납입액</td><td></td><td class="text-right">182,000</td><td class="text-right">132,000</td><td class="text-right">216,000</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">17</td><td class="font-semibold">전체 합계 : 만기보장금액</td><td></td><td class="text-right">4,466,080</td><td class="text-right">2,389,600</td><td class="text-right">5,464,150</td></tr>
+            </tbody>
+          </table>
+        `,
+        choices: [
+          "피벗 테이블 보고서를 넣을 위치로 기존 워크시트의 [M3] 셀을 선택하였다.",
+          "'직업' 필드를 필터 영역에 설정하였다.",
+          "총합계는 열의 총합계만 표시되도록 설정하였다.",
+          "행 영역의 필드에 그룹화를 설정하였다."
+        ],
+        answer: 0,
+        explanation: "그림을 보면 보고서 필터 영역인 <code>직업</code> 필드가 <strong><code>[L3]</code> 셀</strong>부터 시작하고, <code>[M3]</code> 셀에는 필터 드롭다운 <code>(모두)</code>가 들어 있습니다. 따라서 피벗 테이블 보고서의 시작 위치로 선택한 셀은 <code>[M3]</code>이 아니라 <strong><code>[L3]</code> 셀</strong>입니다.",
+        wrongNotes: [
+          "② 3행에 '직업' 필터 영역이 배치되어 있습니다.",
+          "③ 맨 아래 16~17행에 각 열(생명·연금·종신)의 전체 합계만 표시되고 오른쪽 끝 열에는 행 총합계가 없습니다.",
+          "④ 행 영역 날짜 데이터가 '1월, 2월, 3월' 단위로 그룹화되어 있습니다."
+        ],
+        teacherTip: "피벗 테이블 위치 문제에서는 보고서 필터가 있을 때 필터 필드명이 시작되는 가장 왼쪽 위 셀 좌표를 꼭 확인하세요!"
+      },
+      {
+        num: 24,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "개념 구분형",
+        summaryRef: "요약집 131 (목표값 찾기)",
+        question: "상품 가격이 2500원짜리인 물건에 대하여 총 판매액이 1,500,000원이 되게 하기 위해서는 판매수량이 얼마나 되어야 하는지 알아보기 위해 사용되는 유용한 기능은?",
+        choices: [
+          "피벗 테이블",
+          "고급 필터",
+          "목표값 찾기",
+          "시나리오"
+        ],
+        answer: 2,
+        explanation: "수식의 목표 결과값(총 판매액 1,500,000원)은 알고 있지만, 그 결과를 만들기 위해 필요한 <strong>하나의 입력값(판매수량)</strong>을 역산할 때 사용하는 가상 분석 도구는 <strong>목표값 찾기</strong>입니다.",
+        wrongNotes: [
+          "① 피벗 테이블은 대량 데이터 요약·분석 도구, ② 고급 필터는 조건 추출 도구, ④ 시나리오는 여러 변수 변화에 따른 다중 결과 예측 도구입니다."
+        ],
+        teacherTip: "요약집 131번('원하는 결과값은 알고 있지만 필요한 입력값을 모를 때 사용, 하나의 입력값만 변경 가능')을 그대로 적용한 실전 문제입니다."
+      },
+      {
+        num: 25,
+        subject: "2",
+        domain: "수식·함수",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 092 (오류 메시지)",
+        question: "다음 중 입력한 수식에서 발생한 오류 메시지와 그 발생 원인으로 옳지 않은 것은?",
+        choices: [
+          "#VALUE!: 잘못된 인수나 피연산자를 사용했을 때",
+          "#DIV/0!: 특정 값(셀)을 0 또는 빈 셀로 나누었을 때",
+          "#NAME?: 함수 이름을 잘못 입력하거나 인식할 수 없는 텍스트를 수식에 사용했을 때",
+          "#REF!: 숫자 인수가 필요한 함수에 다른 인수를 지정했을 때"
+        ],
+        answer: 3,
+        explanation: "<code>#REF!</code> 오류는 수식이 참조하던 행·열·셀을 삭제하는 등 <strong>셀 참조(Reference)가 유효하지 않을 때</strong> 발생합니다.",
+        wrongNotes: [
+          "④ 숫자 인수가 필요한 수식이나 함수에 문자 등 잘못된 데이터 형식의 인수를 지정했을 때 발생하는 오류는 <code>#REF!</code>가 아니라 <strong><code>#VALUE!</code></strong>입니다."
+        ],
+        teacherTip: "요약집 092번의 '#REF!(셀 참조 유효하지 않음)'과 '#NAME?(인식 불가 텍스트)'을 꼭 기억하세요."
+      },
+      {
+        num: 26,
+        subject: "2",
+        domain: "입력·서식·조건부서식",
+        qType: "수식·서식 계산형",
+        summaryRef: "요약집 087, 088, 089 (사용자 지정 서식)",
+        question: "다음은 표시 형식, 입력 데이터, 결과 순으로 표시한 것이다. 결과가 잘못 표현된 것은?",
+        choices: [
+          "[>5]\"▲\";\"▼\" | 입력: 2 | 결과: ▼",
+          "@ \"판매량\" | 입력: 5월 | 결과: 5월 판매량",
+          "?/? | 입력: 1.25 | 결과: 5/4",
+          "#.# | 입력: 12 | 결과: 12.0"
+        ],
+        answer: 3,
+        explanation: "서식 코드 <code>#</code>은 <strong>유효한 자릿수만 표시하고 유효하지 않은 0은 표시하지 않는</strong> 기호입니다. 따라서 정수 <code>12</code>에 <code>#.#</code> 서식을 적용하면 소수점 이하의 불필요한 <code>0</code>이 생략되어 <code>12.0</code>이 아니라 <strong><code>12.</code></strong>으로 표시됩니다. (<code>12.0</code>으로 표시하려면 <code>#.0</code> 또는 <code>0.0</code>을 사용해야 함)",
+        wrongNotes: [
+          "① 2는 5보다 크지 않으므로 조건 <code>[>5]</code>를 만족하지 않아 두 번째 구역인 <code>▼</code>가 표시됩니다.",
+          "② <code>@</code>는 입력된 문자(<code>5월</code>)를 그대로 표시하므로 <code>5월 판매량</code>이 출력됩니다.",
+          "③ <code>?/?</code>는 대분수가 아닌 가분수 형태 분수 서식이므로 1.25(=1과 1/4)를 <code>5/4</code>로 표시합니다."
+        ],
+        teacherTip: "요약집 088번에서 정리한 '#'과 '0'의 결정적 차이! '0'은 없는 자리도 0으로 채우지만 '#'은 생략합니다."
+      },
+      {
+        num: 27,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 138, 139 (매크로 이름 및 바로 가기 키)",
+        question: "다음 중 [매크로 기록]에 관한 설명으로 옳지 않은 것은?",
+        choices: [
+          "매크로 이름의 첫 글자는 반드시 문자이어야 하며 나머지는 문자, 숫자, 밑줄 등을 사용할 수 있다.",
+          "공백 및 밑줄로 단어를 구분할 수 있으며 셀 참조가 되는 매크로 이름을 사용할 수 있다.",
+          "매크로 실행의 바로 가기 키는 [Ctrl]과 함께 사용하며 문자로 @나 #과 같은 특수 문자나 숫자는 사용할 수 없다.",
+          "매크로 실행의 바로 가기 키는 매크로가 포함된 통합 문서를 사용하는 동안 이와 동일한 Excel에 기본적으로 지정되어 있는 바로 가기 키는 무시되므로 주의한다."
+        ],
+        answer: 1,
+        explanation: "매크로 이름을 지정할 때 밑줄(<code>_</code>)은 사용할 수 있지만 <strong>공백은 절대 사용할 수 없으며</strong>, <code>A1</code>이나 <code>R1C1</code>처럼 <strong>셀 참조로 인식되는 이름도 사용할 수 없습니다.</strong>",
+        wrongNotes: [
+          "② '공백으로 단어를 구분할 수 있으며'와 '셀 참조가 되는 이름을 사용할 수 있다' 두 군데 모두 틀린 설명입니다."
+        ],
+        teacherTip: "요약집 138~139번(매크로 이름·단축키 규칙)은 2급 필기에서 단골로 출제됩니다. 단축키는 영문자만 가능하며 엑셀 기본 단축키보다 우선합니다!"
+      },
+      {
+        num: 28,
+        subject: "2",
+        domain: "입력·서식·조건부서식",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 091 (셀 서식 보호·시트 보호)",
+        question: "다음 중 [시트 보호] 기능에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "새 워크시트의 모든 셀은 기본적으로 '잠금' 속성이 설정되어 있다.",
+          "워크시트에 있는 셀을 보호하기 위해서는 먼저 셀의 '잠금' 속성을 해제해야 한다.",
+          "시트 보호를 설정하면 셀에 데이터를 입력하거나 수정하려고 했을 때 경고 메시지가 나타난다.",
+          "셀의 '잠금' 속성과 '숨김' 속성은 시트를 보호하기 전까지는 아무런 효과를 내지 못한다."
+        ],
+        answer: 1,
+        explanation: "엑셀의 모든 셀은 기본값이 <strong>'잠금' 상태</strong>입니다. 따라서 특정 셀을 보호하려면 잠금 상태를 그대로 유지한 채 [시트 보호]를 실행하면 되고, 반대로 <strong>시트 보호 후에도 데이터 입력·수정을 허용할 셀만 선택해 '잠금' 속성을 해제</strong>해야 합니다.",
+        wrongNotes: [
+          "② 보호할 셀의 잠금을 해제하면 오히려 누구나 수정할 수 있게 되므로 반대로 서술된 오답입니다."
+        ],
+        teacherTip: "실기에서도 자주 쓰이는 개념입니다: '수정 허용 셀만 잠금 해제 → 시트 보호 실행'!"
+      },
+      {
+        num: 29,
+        subject: "2",
+        domain: "차트·페이지·인쇄",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 113 (창 나누기)",
+        question: "다음 중 틀 고정 및 창 나누기에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "창 나누기는 셀 포인트의 위치에 따라 수직, 수평, 수직·수평 분할이 가능하다.",
+          "화면에 나타나는 창 나누기 형태는 인쇄 시 적용되지 않는다.",
+          "창 나누기 구분선을 제거하려면 [보기] → [창] → [숨기기]를 선택한다.",
+          "첫 행을 고정하려면 셀 포인트의 위치에 상관 없이 [틀 고정] → [첫 행 고정]을 선택한다."
+        ],
+        answer: 2,
+        explanation: "창 나누기 구분선을 제거하려면 <strong><code>[보기] → [창] → [나누기]</code>를 한 번 더 클릭(해제)</strong>하거나, 창 나누기 구분선을 마우스로 <strong>더블클릭</strong> 또는 워크시트 영역 밖으로 드래그해야 합니다.",
+        wrongNotes: [
+          "③ <code>[보기] → [창] → [숨기기]</code>는 창 나누기 해제가 아니라 현재 열려 있는 통합 문서 창 자체를 화면에서 숨기는 기능입니다."
+        ],
+        teacherTip: "요약집 113번 창 나누기와 함께 '창 나누기·틀 고정은 화면 보기 전용이므로 인쇄에는 영향을 주지 않는다'는 점도 기억하세요."
+      },
+      {
+        num: 30,
+        subject: "2",
+        domain: "수식·함수",
+        qType: "수식·서식 계산형",
+        summaryRef: "요약집 099, 100 (ROUND 계열 & LEFT)",
+        question: "다음 수식의 결과가 나머지와 다른 것은?",
+        choices: [
+          "=LEFT(123.654, 6)",
+          "=ROUND(123.654, 2)",
+          "=ROUNDUP(123.654, 2)",
+          "=ROUNDDOWN(123.654, 2)"
+        ],
+        answer: 2,
+        explanation: "각 수식을 계산하면 다음과 같습니다.<br>• ① <code>=LEFT(123.654, 6)</code> : 소수점을 포함한 전체 7글자(<code>123.654</code>) 중 왼쪽에서 6글자를 추출하므로 <strong><code>123.65</code></strong><br>• ② <code>=ROUND(123.654, 2)</code> : 소수점 아래 셋째 자리(<code>4</code>)에서 반올림하므로 <strong><code>123.65</code></strong><br>• ③ <code>=ROUNDUP(123.654, 2)</code> : 소수점 아래 셋째 자리(<code>4</code>)를 무조건 올림하므로 <strong><code>123.66</code></strong><br>• ④ <code>=ROUNDDOWN(123.654, 2)</code> : 소수점 아래 셋째 자리(<code>4</code>)를 내림하므로 <strong><code>123.65</code></strong>",
+        wrongNotes: [
+          "③ <code>ROUNDUP</code>만 유일하게 <code>123.66</code>을 반환하고 나머지 세 수식은 모두 <code>123.65</code>가 나옵니다."
+        ],
+        teacherTip: "LEFT 함수는 숫자 데이터도 문자열로 변환해 소수점(.)을 한 글자로 세어 왼쪽부터 추출한다는 점이 핵심 함정입니다!"
+      },
+      {
+        num: 31,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "표·데이터 분석형",
+        summaryRef: "요약집 125 (고급 필터 - 기본 조건 지정)",
+        question: "다음 중 아래와 같이 조건을 설정한 고급 필터의 실행 결과로 추출되는 행으로 옳은 것은?",
+        tableHTML: `
+          <table class="excel-grid w-full max-w-lg my-3 bg-white text-xs">
+            <thead>
+              <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-center font-semibold bg-slate-50">2</td><th>이름</th><th>직책</th><th>경력</th><th>부서</th><th>TOEIC</th></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">3</td><td>김상공</td><td>대리</td><td class="text-center">4</td><td>마케팅</td><td class="text-right">460</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">4</td><td>이한국</td><td>대리</td><td class="text-center">2</td><td>관리</td><td class="text-right">450</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">5</td><td>박대한</td><td>사원</td><td class="text-center">3</td><td>기획</td><td class="text-right">540</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">7</td><th class="bg-amber-50">&lt;조건&gt;</th><th>직책</th><th>경력</th><th>TOEIC</th><th>TOEIC</th></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">8</td><td></td><td class="text-center">대리</td><td class="text-center">&gt;=4</td><td></td><td></td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">9</td><td></td><td></td><td></td><td class="text-center">&gt;=500</td><td class="text-center">&lt;700</td></tr>
+            </tbody>
+          </table>
+        `,
+        choices: [
+          "3행",
+          "3, 5행",
+          "4, 5행",
+          "3, 4, 5행"
+        ],
+        answer: 1,
+        explanation: "고급 필터 조건 범위(7~9행)를 해석하면 다음과 같습니다.<br>• <strong>8행 (같은 행 = AND)</strong> : 직책이 <code>대리</code> 이면서(AND) 경력이 <code>4 이상</code>인 자료 → <strong>3행(김상공: 대리, 4)</strong> 해당!<br>• <strong>9행 (같은 행 = AND)</strong> : TOEIC이 <code>500 이상</code> 이면서(AND) <code>700 미만</code>인 자료 → <strong>5행(박대한: TOEIC 540)</strong> 해당!<br>• 8행과 9행은 <strong>서로 다른 행이므로 OR 조건</strong>으로 결합되어 두 조건 중 하나라도 만족하는 <strong>3행과 5행</strong>이 모두 추출됩니다.",
+        wrongNotes: [
+          "4행(이한국)은 대리이지만 경력이 2이고 TOEIC도 450이므로 어느 조건도 만족하지 못해 제외됩니다."
+        ],
+        teacherTip: "요약집 125번 황금 법칙: '같은 행에 쓰면 AND, 다른 행에 쓰면 OR!' 실기 분석작업에서도 똑같이 출제됩니다."
+      },
+      {
+        num: 32,
+        subject: "2",
+        domain: "차트·페이지·인쇄",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 116 ([페이지 설정] → [머리글/바닥글])",
+        question: "다음 중 [페이지 설정] 대화상자의 [머리글/바닥글] 탭에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "홀수 페이지의 머리글 및 바닥글을 짝수 페이지와 다르게 지정하려면 '짝수와 홀수 페이지를 다르게 지정'을 선택한다.",
+          "인쇄되는 첫 번째 페이지에서 머리글과 바닥글을 표시하지 않으려면 '첫 페이지를 다르게 지정'을 선택한 후 머리글과 바닥글 편집에서 첫 페이지 머리글과 첫 페이지 바닥글에 아무것도 설정하지 않는다.",
+          "인쇄될 워크시트를 워크시트의 실제 크기의 백분율에 따라 확대·축소하려면 '문서에 맞게 배율 조정'을 선택한다.",
+          "머리글 또는 바닥글을 표시하기에 충분한 머리글 또는 바닥글 여백을 확보하려면 '페이지 여백에 맞추기'를 선택한다."
+        ],
+        answer: 2,
+        explanation: "<code>[머리글/바닥글]</code> 탭의 <strong>'문서에 맞게 배율 조정'</strong>은 인쇄될 워크시트 본문을 확대·축소하는 것이 아니라, <strong>머리글과 바닥글의 글꼴 크기를 워크시트의 인쇄 배율에 맞춰 함께 확대·축소</strong>하는 옵션입니다.",
+        wrongNotes: [
+          "③ 워크시트 본문 자체를 실제 크기의 백분율로 확대·축소 인쇄하는 배율 조정 기능은 <code>[페이지]</code> 탭에 있습니다."
+        ],
+        teacherTip: "요약집 116번 두 번째 불릿('문서에 맞게 배율 조정: 머리글/바닥글 내용을 워크시트의 실제 크기의 백분율에 따라 확대·축소함')을 정확히 찌른 문항입니다."
+      },
+      {
+        num: 33,
+        subject: "2",
+        domain: "수식·함수",
+        qType: "수식·서식 계산형",
+        summaryRef: "요약집 098 (RANK.EQ 함수)",
+        question: "아래 그림과 같이 '기록(초)' 필드를 이용하여 순위 [C2:C5]를 계산하였다. 다음 중 [C2] 셀의 수식으로 옳은 것은?",
+        tableHTML: `
+          <table class="excel-grid w-full max-w-sm my-3 bg-white text-xs">
+            <thead>
+              <tr><th></th><th>A</th><th>B</th><th>C</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-center font-semibold bg-slate-50">1</td><th>선수명</th><th>기록(초)</th><th>순위</th></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">2</td><td>홍길동</td><td class="text-center">12</td><td class="text-center font-bold text-teal-800">3</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">3</td><td>이기자</td><td class="text-center">15</td><td class="text-center">4</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">4</td><td>금나래</td><td class="text-center">10</td><td class="text-center">1</td></tr>
+              <tr><td class="text-center font-semibold bg-slate-50">5</td><td>나도국</td><td class="text-center">11</td><td class="text-center">2</td></tr>
+            </tbody>
+          </table>
+        `,
+        choices: [
+          "=RANK.EQ(B1, $C$2:$C$5)",
+          "=RANK.EQ(B2, $A$2:$A$5)",
+          "=RANK.EQ(B2, $B$2:$B$5, 0)",
+          "=RANK.EQ(B2, $B$2:$B$5, 1)"
+        ],
+        answer: 3,
+        explanation: "표의 순위 결과를 보면 기록이 가장 짧은 <code>10초(금나래)</code>가 <code>1위</code>이고, 기록이 가장 긴 <code>15초(이기자)</code>가 <code>4위</code>입니다. 즉, <strong>작은 값에 1위를 부여하는 오름차순 순위</strong>이므로 <code>RANK.EQ(인수, 범위, 옵션)</code>의 세 번째 옵션에 <strong><code>0</code> 이외의 값(<code>1</code>)</strong>을 지정해야 합니다.",
+        wrongNotes: [
+          "①, ② 비교 범위가 잘못되었습니다(<code>$B$2:$B$5</code>여야 함).",
+          "③ 옵션이 <code>0</code>이면 내림차순(큰 값이 1위)이므로 12초인 홍길동이 2위가 되어 표와 맞지 않습니다."
+        ],
+        teacherTip: "요약집 098번 RANK.EQ 옵션: '0 또는 생략=내림차순(점수), 0 이외의 값(1)=오름차순(달리기 기록)'! 실기 계산작업의 단골입니다."
+      },
+      {
+        num: 34,
+        subject: "2",
+        domain: "입력·서식·조건부서식",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 079, 080 (채우기 핸들)",
+        question: "다음 중 채우기 핸들에 대한 설명으로 옳은 것은?",
+        choices: [
+          "문자와 숫자가 혼합된 셀의 채우기 핸들을 [Ctrl]을 누른 채 드래그하면 동일한 내용으로 복사된다.",
+          "숫자가 입력된 첫 번째 셀과 두 번째 셀을 범위로 설정한 후 채우기 핸들을 드래그하면 두 번째 셀의 값이 복사된다.",
+          "숫자가 입력된 셀에서 [Ctrl]을 누른 채 채우기 핸들을 오른쪽으로 드래그하면 숫자가 1씩 감소한다.",
+          "사용자 지정 목록에 지정된 목록 데이터의 첫 번째 항목을 입력하고 [Ctrl]을 누른 채 채우기 핸들을 드래그하면 목록 데이터가 입력된다."
+        ],
+        answer: 0,
+        explanation: "문자와 숫자가 혼합된 데이터(예: <code>제품1</code>)가 입력된 한 셀을 그냥 드래그하면 오른쪽 숫자가 1씩 증가하지만, <strong><code>[Ctrl]</code> 키를 누른 채 드래그하면 숫자가 증가하지 않고 동일한 내용(<code>제품1</code>)이 그대로 복사</strong>됩니다.",
+        wrongNotes: [
+          "② 숫자 두 셀을 범위로 잡고 그냥 드래그하면 첫 번째 셀과 두 번째 셀의 <strong>차이만큼 증가/감소</strong>합니다.",
+          "③ 숫자 한 셀에서 <code>[Ctrl]</code>을 누르고 오른쪽(또는 아래쪽)으로 드래그하면 숫자가 1씩 <strong>증가</strong>합니다. (감소하려면 위쪽이나 왼쪽으로 드래그)",
+          "④ 사용자 지정 목록은 그냥 드래그해야 연속 목록이 입력되며, <code>[Ctrl]</code>을 누르면 첫 항목만 반복 복사됩니다."
+        ],
+        teacherTip: "요약집 079~080번 규칙: '기본적으로 연속 증가하는 항목(혼합 데이터·사용자 지정 목록)은 Ctrl을 누르면 단순 복사가 되고, 기본이 단순 복사인 항목(숫자 1셀)은 Ctrl을 누르면 1씩 증가한다'고 반대로 외우면 헷갈리지 않습니다!"
+      },
+      {
+        num: 35,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 132 (시나리오)",
+        question: "다음 중 [시나리오 추가] 대화상자에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "[데이터]→[예측]→[가상 분석]→[시나리오 관리자] 대화상자에서 [추가] 단추를 클릭하면 표시되는 대화상자이다.",
+          "변경 셀을 미리 선택한 후 [시나리오 추가] 대화상자를 열면 셀 주소가 자동으로 입력된다.",
+          "'설명'은 시나리오에 대한 추가적인 설명으로 반드시 입력할 필요는 없다.",
+          "시트 보호가 지정된 경우 시나리오가 표시되지 않도록 하려면 '변경 금지'를 선택한다."
+        ],
+        answer: 3,
+        explanation: "<code>[시나리오 추가]</code> 대화상자 하단의 <code>[보호]</code> 영역에는 <code>변경 금지(P)</code>와 <code>숨기기(D)</code> 두 가지 체크박스가 있습니다. 시트 보호가 설정되었을 때 시나리오 목록이 표시되지 않도록 숨기는 옵션은 '변경 금지'가 아니라 <strong><code>숨기기</code></strong>입니다.",
+        wrongNotes: [
+          "④ <code>변경 금지</code>는 시트 보호 상태에서 시나리오를 편집·삭제하지 못하도록 막는 옵션입니다."
+        ],
+        teacherTip: "표시되지 않도록 숨기는 건 '숨기기', 수정을 막는 건 '변경 금지'! 단어 뜻 그대로 구분하세요."
+      },
+      {
+        num: 36,
+        subject: "2",
+        domain: "수식·함수",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 097 (이름 정의)",
+        question: "다음 중 참조의 대상 범위로 사용하는 이름 정의 시 이름의 지정 방법에 대한 설명으로 옳지 않은 것은?",
+        choices: [
+          "첫 문자는 반드시 문자나 밑줄(_)로 시작해야 한다.",
+          "이름에 공백을 포함할 수 없다.",
+          "시트가 다르면 동일한 이름을 사용할 수 있다.",
+          "대/소문자는 구분하지 않는다."
+        ],
+        answer: 2,
+        explanation: "이름 상자나 기본 이름 정의로 지정한 이름은 기본적으로 <strong>통합 문서 전체를 범위(Scope)로 공유</strong>하므로, <strong>워크시트가 달라도 동일한 이름을 중복하여 사용할 수 없습니다.</strong>",
+        wrongNotes: [
+          "③ 매크로 이름(요약집 138번)과 마찬가지로 범위 이름 역시 통합 문서 내에서 중복할 수 없다는 점이 단골 출제 포인트입니다."
+        ],
+        teacherTip: "요약집 097번('정의된 이름은 참조 시 절대 참조 방식으로 사용된다')과 함께 이름 정의 규칙 4가지를 꼭 묶어 두세요."
+      },
+      {
+        num: 37,
+        subject: "2",
+        domain: "수식·함수",
+        qType: "수식·서식 계산형",
+        summaryRef: "요약집 101 (날짜/시간 함수 - YEAR, TODAY)",
+        question: "다음 중 시스템의 현재 날짜에서 년도를 구하는 수식으로 가장 올바른 것은?",
+        choices: [
+          "=YEAR(DAYS())",
+          "=YEAR(DAY())",
+          "=YEAR(TODAY())",
+          "=YEAR(DATE())"
+        ],
+        answer: 2,
+        explanation: "시스템의 현재 날짜를 인자 없이 반환하는 함수는 <strong><code>TODAY()</code></strong>이고, 날짜 데이터에서 연도(4자리 정수)만 추출하는 함수는 <strong><code>YEAR(날짜)</code></strong>이므로 <strong><code>=YEAR(TODAY())</code></strong>가 정답입니다.",
+        wrongNotes: [
+          "① <code>DAYS(종료일, 시작일)</code>, ② <code>DAY(날짜)</code>, ④ <code>DATE(년, 월, 일)</code> 함수는 모두 괄호 안에 필수 인수를 입력해야 하므로 괄호를 비워두면 오류가 발생합니다."
+        ],
+        teacherTip: "요약집 101번에 수록된 단 두 개의 함수가 바로 YEAR(날짜)와 TODAY()입니다! 요약집 그대로 출제되었습니다."
+      },
+      {
+        num: 38,
+        subject: "2",
+        domain: "입력·서식·조건부서식",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 085, 121 (행/열 숨기기 및 크기 변경)",
+        question: "'행/열 숨기기' 기능에 대한 설명으로 잘못된 것은?",
+        choices: [
+          "숨겨진 행이나 열이 포함되도록 범위를 지정한 후 행 높이나 열 너비를 조절해도 숨겨진 행이나 열은 화면에 표시되지 않는다.",
+          "[A1] 셀의 행이 숨겨진 경우 이름 상자에 'A1'을 입력하고 [Enter]를 누른 후 [홈]→[셀]→[서식]→[숨기기 및 숨기기 취소]→[행 숨기기 취소]를 선택하면 [A1] 셀이 화면에 표시된다.",
+          "숨겨진 행이나 열은 인쇄 시 출력되지 않는다.",
+          "숨겨진 열이나 행은 정렬 시 이동되지 않는다."
+        ],
+        answer: 0,
+        explanation: "숨겨진 행이나 열이 포함된 상태로 위아래(또는 좌우) 행·열 머리글을 함께 범위 지정한 뒤 <strong>행 높이나 열 너비를 조절(0보다 큰 값으로 변경)하면 숨겨졌던 행이나 열의 높이·너비도 함께 적용되어 화면에 다시 표시(숨기기 해제)</strong>됩니다.",
+        wrongNotes: [
+          "① '화면에 표시되지 않는다'가 아니라 다시 표시됩니다.",
+          "④ 요약집 121번에서 배운 대로 '원칙적으로 숨겨진 행/열에 있는 데이터는 정렬에 포함되지 않으므로' 정렬을 실행해도 위치가 이동되지 않습니다."
+        ],
+        teacherTip: "④번('숨겨진 행/열은 정렬 시 이동되지 않는다')을 오답으로 착각하기 쉬운 고난도 함정 문제입니다! 요약집 121번 원리를 정확히 기억하세요."
+      },
+      {
+        num: 39,
+        subject: "2",
+        domain: "데이터관리·분석·매크로",
+        qType: "오답 선지 함정형",
+        summaryRef: "요약집 137, 138, 139 (매크로)",
+        question: "다음 중 매크로에 관한 설명으로 옳지 않은 것은?",
+        choices: [
+          "같은 통합 문서 내에서 시트가 다르면 동일한 매크로 이름으로 기록할 수 있다.",
+          "[매크로 기록] 대화상자에서 바로 가기 키 지정 시 영문 대문자를 사용하면 [Shift]가 자동으로 덧붙는다.",
+          "엑셀을 실행할 때마다 매크로를 사용할 수 있게 하려면 [매크로 기록] 대화상자에서 매크로 저장 위치를 '개인용 매크로 통합 문서'로 선택한다.",
+          "통합 문서를 열 때 어떤 상황에서 어떤 매크로를 실행할지 매크로 보안 설정을 변경하여 제어할 수 있다."
+        ],
+        answer: 0,
+        explanation: "요약집 138번 첫 번째 규칙과 같이, <strong>하나의 통합 문서 내에서는 시트가 다르더라도 동일한 이름의 매크로를 작성할 수 없습니다.</strong>",
+        wrongNotes: [
+          "① '시트가 다르면 동일한 매크로 이름으로 기록할 수 있다'가 명백히 틀렸습니다."
+        ],
+        teacherTip: "요약집 138번 첫 줄('하나의 통합 문서에는 동일한 이름의 매크로를 작성할 수 없다')이 토씨만 바뀌어 출제되었습니다."
+      },
+      {
+        num: 40,
+        subject: "2",
+        domain: "차트·페이지·인쇄",
+        qType: "개념 구분형",
+        summaryRef: "요약집 108, 110 (원형 차트 vs 도넛형 차트)",
+        question: "다음 중 원형 차트를 개선한 것으로 여러 개의 계열을 가지는 차트는?",
+        choices: [
+          "3차원 효과의 원형 차트",
+          "도넛형 차트",
+          "원통형 차트",
+          "원뿔형 차트"
+        ],
+        answer: 1,
+        explanation: "원형 차트는 전체에 대한 각 항목의 비율을 보여주지만 항상 <strong>1개의 데이터 계열</strong>만 사용할 수 있습니다. 이를 보완하여 <strong>여러 개의 데이터 계열을 동심원 형태로 비교</strong>할 수 있도록 만든 차트가 <strong>도넛형 차트</strong>입니다.",
+        wrongNotes: [
+          "① 3차원 원형 차트 역시 1개의 데이터 계열만 표현합니다.",
+          "③ 원통형과 ④ 원뿔형은 막대형 차트의 변형입니다."
+        ],
+        teacherTip: "요약집 110번('도넛형 차트: 원형 차트와는 달리 여러 개의 데이터 계열을 가진다')으로 마무리되는 깔끔한 문제입니다!"
+      }
+    ];
+
+    let currentMode = 'lecture';
+    let subjectFilter = 'all';
+    let domainFilter = 'all';
+    const userAnswers = {};
+
+    const domains = [
+      "Windows·운영체제",
+      "HW·SW·자료표현",
+      "네트워크·보안",
+      "멀티미디어·그래픽",
+      "입력·서식·조건부서식",
+      "수식·함수",
+      "차트·페이지·인쇄",
+      "데이터관리·분석·매크로"
+    ];
+
+    function wrapLabel(str, maxLen = 14) {
+      if (str.length <= maxLen) return str;
+      const parts = [];
+      for (let i = 0; i < str.length; i += maxLen) {
+        parts.push(str.slice(i, i + maxLen));
+      }
+      return parts;
+    }
+
+    function initCharts() {
+      const domainCounts = domains.map(d => examData.filter(q => q.domain === d).length);
+      const ctx1 = document.getElementById('domainChart').getContext('2d');
+      new Chart(ctx1, {
+        type: 'doughnut',
+        data: {
+          labels: domains.map(d => wrapLabel(d, 14)),
+          datasets: [{
+            data: domainCounts,
+            backgroundColor: [
+              '#2E6F65', '#478E83', '#6BAEA4', '#94C9C1',
+              '#B45309', '#D97706', '#F59E0B', '#78350F'
+            ],
+            borderWidth: 2,
+            borderColor: '#FFFFFF'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedDomain = domains[idx];
+              setDomainFilter(domainFilter === clickedDomain ? 'all' : clickedDomain);
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: {
+                font: { size: 11, family: 'Noto Sans KR' },
+                boxWidth: 12,
+                padding: 10
+              }
+            },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const lbl = items[0].label;
+                  return Array.isArray(lbl) ? lbl.join('') : lbl;
+                },
+                label: (ctx) => ` ${ctx.raw}문항 출제 (클릭하여 필터링)`
+              }
+            }
+          }
+        }
+      });
+
+      const types = ["개념 구분형", "오답 선지 함정형", "수식·서식 계산형", "표·데이터 분석형"];
+      const sub1Counts = types.map(t => examData.filter(q => q.subject === "1" && q.qType === t).length);
+      const sub2Counts = types.map(t => examData.filter(q => q.subject === "2" && q.qType === t).length);
+
+      const ctx2 = document.getElementById('typeChart').getContext('2d');
+      new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: types.map(t => wrapLabel(t, 12)),
+          datasets: [
+            {
+              label: '1과목 컴퓨터 일반',
+              data: sub1Counts,
+              backgroundColor: '#2E6F65',
+              borderRadius: 6
+            },
+            {
+              label: '2과목 스프레드시트 일반',
+              data: sub2Counts,
+              backgroundColor: '#D97706',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 2, font: { size: 11 } },
+              grid: { color: '#E2E8F0' }
+            },
+            x: {
+              ticks: { font: { size: 11 } },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { font: { size: 11, family: 'Noto Sans KR' }, boxWidth: 12 }
+            },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const lbl = items[0].label;
+                  return Array.isArray(lbl) ? lbl.join('') : lbl;
+                },
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}문항`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function renderDomainPills() {
+      const container = document.getElementById('domainPills');
+      const allActive = domainFilter === 'all';
+      let html = `<span class="text-xs font-semibold text-slate-500 mr-1">단원 필터:</span>`;
+      html += `<button onclick="setDomainFilter('all')" class="px-2.5 py-1 rounded-full text-xs font-medium transition ${allActive ? 'bg-teal-700 text-white' : 'bg-stone-100 text-slate-600 hover:bg-stone-200'}">전체 단원</button>`;
+      domains.forEach(d => {
+        const count = examData.filter(q => q.domain === d).length;
+        const active = domainFilter === d;
+        html += `<button onclick="setDomainFilter('${d}')" class="px-2.5 py-1 rounded-full text-xs font-medium transition ${active ? 'bg-teal-700 text-white' : 'bg-stone-100 text-slate-600 hover:bg-stone-200'}">${d} (${count})</button>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const btnLecture = document.getElementById('btnModeLecture');
+      const btnQuiz = document.getElementById('btnModeQuiz');
+      if (mode === 'lecture') {
+        btnLecture.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-teal-700 text-white shadow-sm";
+        btnQuiz.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-700 hover:bg-white";
+      } else {
+        btnQuiz.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition bg-amber-600 text-white shadow-sm";
+        btnLecture.className = "px-3.5 py-2 rounded-lg text-sm font-semibold transition text-slate-700 hover:bg-white";
+      }
+      renderQuestions();
+    }
+
+    function setSubjectFilter(sub) {
+      subjectFilter = sub;
+      document.querySelectorAll('.sub-btn').forEach(btn => {
+        btn.className = "sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 text-slate-700 hover:bg-stone-200";
+      });
+      const activeBtn = document.getElementById(`subBtn-${sub}`);
+      if (sub === 'wrong') {
+        activeBtn.className = "sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white";
+      } else {
+        activeBtn.className = "sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white";
+      }
+      renderQuestions();
+    }
+
+    function setDomainFilter(dom) {
+      domainFilter = dom;
+      renderDomainPills();
+      renderQuestions();
+    }
+
+    function selectAnswer(qNum, choiceIdx) {
+      userAnswers[qNum] = choiceIdx;
+      updateStats();
+      renderQuestions();
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      updateStats();
+      renderQuestions();
+    }
+
+    function updateStats() {
+      const answeredNums = Object.keys(userAnswers).map(Number);
+      const totalAnswered = answeredNums.length;
+      let sub1Correct = 0;
+      let sub2Correct = 0;
+
+      examData.forEach(q => {
+        if (userAnswers[q.num] === q.answer) {
+          if (q.subject === "1") sub1Correct++;
+          else sub2Correct++;
+        }
+      });
+
+      const sub1Score = sub1Correct * 5;
+      const sub2Score = sub2Correct * 5;
+      const avgScore = ((sub1Score + sub2Score) / 2).toFixed(1);
+
+      document.getElementById('statProgress').textContent = `${totalAnswered} / 40문항`;
+      document.getElementById('statSub1').textContent = `${sub1Score}점 (${sub1Correct}/20)`;
+      document.getElementById('statSub2').textContent = `${sub2Score}점 (${sub2Correct}/20)`;
+      document.getElementById('statAvg').textContent = `${avgScore}점`;
+
+      const statusEl = document.getElementById('statStatus');
+      if (totalAnswered === 0) {
+        statusEl.textContent = "응시 대기 중";
+        statusEl.className = "text-lg font-bold text-amber-300 mt-1";
+      } else if (sub1Score < 40 || sub2Score < 40) {
+        statusEl.textContent = "불합격 (과목 과락)";
+        statusEl.className = "text-lg font-bold text-rose-400 mt-1";
+      } else if (parseFloat(avgScore) >= 60) {
+        statusEl.textContent = "합격권 달성 🎉";
+        statusEl.className = "text-lg font-bold text-emerald-400 mt-1";
+      } else {
+        statusEl.textContent = "불합격 (평균 미달)";
+        statusEl.className = "text-lg font-bold text-amber-300 mt-1";
+      }
+    }
+
+    function applyFilters() {
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const listEl = document.getElementById('questionList');
+      const circleNums = ["①", "②", "③", "④"];
+
+      const filtered = examData.filter(q => {
+        if (subjectFilter === '1' && q.subject !== '1') return false;
+        if (subjectFilter === '2' && q.subject !== '2') return false;
+        if (subjectFilter === 'wrong') {
+          if (userAnswers[q.num] === undefined || userAnswers[q.num] === q.answer) return false;
+        }
+        if (domainFilter !== 'all' && q.domain !== domainFilter) return false;
+        if (keyword) {
+          const hay = `${q.num} ${q.domain} ${q.summaryRef} ${q.question} ${q.choices.join(' ')} ${q.explanation} ${q.teacherTip}`.toLowerCase();
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-stone-200 p-12 text-center">
+            <div class="text-3xl mb-2">🔍</div>
+            <p class="text-base font-bold text-slate-800">조건에 일치하는 문항이 없습니다.</p>
+            <p class="text-sm text-slate-500 mt-1">검색어를 지우거나 필터를 '전체'로 초기화해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(q => {
+        const userPick = userAnswers[q.num];
+        const isAnswered = userPick !== undefined;
+        const showExplanation = currentMode === 'lecture' || isAnswered;
+        const subBadge = q.subject === "1"
+          ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">1과목 컴퓨터 일반</span>`
+          : `<span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">2과목 스프레드시트</span>`;
+
+        let resultBadge = "";
+        if (isAnswered) {
+          resultBadge = userPick === q.answer
+            ? `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">✅ 정답</span>`
+            : `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">❌ 오답 (선택: ${circleNums[userPick]})</span>`;
+        }
+
+        const choicesHTML = q.choices.map((c, idx) => {
+          let btnClass = "w-full text-left p-3.5 rounded-xl border text-sm transition flex items-start gap-2.5 ";
+          let marker = `<span class="font-bold text-slate-500 shrink-0">${circleNums[idx]}</span>`;
+
+          if (showExplanation) {
+            if (idx === q.answer) {
+              btnClass += "bg-emerald-50/90 border-emerald-400 text-emerald-950 font-semibold shadow-sm";
+              marker = `<span class="font-bold text-emerald-700 shrink-0">${circleNums[idx]}</span>`;
+            } else if (isAnswered && idx === userPick && idx !== q.answer) {
+              btnClass += "bg-rose-50 border-rose-300 text-rose-900 line-through decoration-rose-400";
+              marker = `<span class="font-bold text-rose-600 shrink-0">${circleNums[idx]}</span>`;
+            } else {
+              btnClass += "bg-stone-50/70 border-stone-200 text-slate-600";
+            }
+          } else {
+            btnClass += "bg-white hover:bg-teal-50/40 border-stone-200 hover:border-teal-400 text-slate-800 cursor-pointer";
+          }
+
+          return `
+            <button type="button" onclick="selectAnswer(${q.num}, ${idx})" class="${btnClass}">
+              ${marker}
+              <span class="leading-relaxed">${c}</span>
+            </button>
+          `;
+        }).join('');
+
+        const wrongNotesHTML = q.wrongNotes.map(note => `<li class="text-xs sm:text-sm text-slate-700 leading-relaxed">${note}</li>`).join('');
+
+        const explanationBlock = showExplanation ? `
+          <div class="mt-5 pt-5 border-t border-stone-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold">
+                <span>정답: ${circleNums[q.answer]}</span>
+              </div>
+              <span class="text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">
+                📌 연계 교재: ${q.summaryRef}
+              </span>
+            </div>
+
+            <div class="bg-stone-50 rounded-xl p-4 border border-stone-200/90 space-y-2.5">
+              <div class="text-xs font-bold text-slate-800 uppercase tracking-wider">💡 정답인 이유 (정밀 풀이)</div>
+              <p class="text-sm text-slate-800 leading-relaxed">${q.explanation}</p>
+
+              <div class="pt-2 border-t border-stone-200">
+                <div class="text-xs font-bold text-rose-700 mb-1">🚫 오답 선지 분석</div>
+                <ul class="list-disc list-inside space-y-1">
+                  ${wrongNotesHTML}
+                </ul>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/80 rounded-xl p-3.5 border border-amber-200 flex items-start gap-2.5">
+              <span class="text-base shrink-0">🎓</span>
+              <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                <strong class="font-bold">선생님의 한 줄 핵심 팁:</strong> ${q.teacherTip}
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-slate-500">
+            <span>보기를 클릭하면 즉시 채점되고 교사 해설이 열립니다.</span>
+            <span class="font-medium text-teal-700">📌 ${q.summaryRef}</span>
+          </div>
+        `;
+
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm hover:border-stone-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                  ${String(q.num).padStart(2, '0')}번
+                </span>
+                ${subBadge}
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-stone-100 text-slate-700">${q.domain}</span>
+                <span class="px-2 py-0.5 rounded-md text-xs text-slate-500 border border-stone-200">${q.qType}</span>
+              </div>
+              <div>${resultBadge}</div>
+            </div>
+
+            <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-3">
+              ${q.num}. ${q.question}
+            </h3>
+
+            ${q.tableHTML ? `<div class="overflow-x-auto mb-3">${q.tableHTML}</div>` : ''}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${choicesHTML}
+            </div>
+
+            ${explanationBlock}
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      renderDomainPills();
+      updateStats();
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
